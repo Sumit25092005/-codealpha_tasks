@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flashcard Quiz App</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Study smarter</p>
+        <h1>Flashcard Quiz App</h1>
+        <p class="hero-copy">
+          Review questions, reveal answers, and manage your own custom flashcards in one clean workspace.
+        </p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-card">
+          <span class="stat-label">Deck Size</span>
+          <strong id="deckCount">0 cards</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Current Card</span>
+          <strong id="progressText">0 / 0</strong>
+        </div>
+      </div>
+    </header>
+
+    <main class="content-grid">
+      <section class="panel viewer-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="section-kicker">Flashcard Viewer</p>
+            <h2 id="cardTitle">Question</h2>
+          </div>
+          <span class="pill" id="cardIndexBadge">Card 0</span>
+        </div>
+
+        <article class="flashcard" id="flashcard">
+          <div class="flashcard-face flashcard-front">
+            <span class="face-label">Front</span>
+            <p id="questionText"></p>
+          </div>
+          <div class="flashcard-face flashcard-back">
+            <span class="face-label">Back</span>
+            <p id="answerText"></p>
+          </div>
+        </article>
+
+        <div class="viewer-actions">
+          <button class="secondary-btn" id="prevBtn">Previous</button>
+          <button class="primary-btn" id="toggleAnswerBtn">Show Answer</button>
+          <button class="secondary-btn" id="nextBtn">Next</button>
+        </div>
+      </section>
+
+      <section class="panel editor-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="section-kicker">Manage Deck</p>
+            <h2>Add or update cards</h2>
+          </div>
+        </div>
+
+        <form id="flashcardForm" class="flashcard-form">
+          <label>
+            Question
+            <textarea id="questionInput" rows="3" placeholder="Type the question shown on the front of the card" required></textarea>
+          </label>
+
+          <label>
+            Answer
+            <textarea id="answerInput" rows="4" placeholder="Type the answer shown on the back of the card" required></textarea>
+          </label>
+
+          <div class="form-actions">
+            <button type="submit" class="primary-btn" id="saveBtn">Add Flashcard</button>
+            <button type="button" class="ghost-btn" id="cancelEditBtn" hidden>Cancel Edit</button>
+          </div>
+        </form>
+
+        <div class="deck-list-wrap">
+          <div class="list-header">
+            <h3>Your Flashcards</h3>
+            <span id="listCount">0 items</span>
+          </div>
+          <div id="deckList" class="deck-list"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <template id="cardItemTemplate">
+    <article class="deck-item">
+      <div class="deck-item-copy">
+        <strong class="deck-item-question"></strong>
+        <p class="deck-item-answer"></p>
+      </div>
+      <div class="deck-item-actions">
+        <button type="button" class="ghost-btn deck-edit-btn">Edit</button>
+        <button type="button" class="danger-btn deck-delete-btn">Delete</button>
+      </div>
+    </article>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
